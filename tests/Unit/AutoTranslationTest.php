@@ -107,6 +107,7 @@ final class AutoTranslationTest extends TestCase
     }
 
     /** A passage the dictionary really does convert is accepted. */
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testGlossIsAcceptedWhenTheTextGenuinelyConverts(): void
     {
         $out = manobo_gloss_for('Magkakaroon ng pulong ang mga opisyal sa Lunes ng hapon.');

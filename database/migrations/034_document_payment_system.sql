@@ -21,13 +21,20 @@ CREATE TABLE IF NOT EXISTS document_fees (
 
 -- Seed default fees if empty
 INSERT INTO document_fees (document_type, amount, is_free, is_active, created_at, updated_at)
-VALUES 
-    ('clearance', 50.00, 0, 1, NOW(), NOW()),
-    ('residency', 30.00, 0, 1, NOW(), NOW()),
-    ('indigency', 0.00, 1, 1, NOW(), NOW()),
-    ('business', 100.00, 0, 1, NOW(), NOW()),
-    ('other', 50.00, 0, 1, NOW(), NOW())
-ON CONFLICT (document_type) DO NOTHING;
+SELECT 'clearance', 50.00, 0, 1, NOW(), NOW()
+WHERE NOT EXISTS (SELECT 1 FROM document_fees WHERE document_type = 'clearance');
+INSERT INTO document_fees (document_type, amount, is_free, is_active, created_at, updated_at)
+SELECT 'residency', 30.00, 0, 1, NOW(), NOW()
+WHERE NOT EXISTS (SELECT 1 FROM document_fees WHERE document_type = 'residency');
+INSERT INTO document_fees (document_type, amount, is_free, is_active, created_at, updated_at)
+SELECT 'indigency', 0.00, 1, 1, NOW(), NOW()
+WHERE NOT EXISTS (SELECT 1 FROM document_fees WHERE document_type = 'indigency');
+INSERT INTO document_fees (document_type, amount, is_free, is_active, created_at, updated_at)
+SELECT 'business', 100.00, 0, 1, NOW(), NOW()
+WHERE NOT EXISTS (SELECT 1 FROM document_fees WHERE document_type = 'business');
+INSERT INTO document_fees (document_type, amount, is_free, is_active, created_at, updated_at)
+SELECT 'other', 50.00, 0, 1, NOW(), NOW()
+WHERE NOT EXISTS (SELECT 1 FROM document_fees WHERE document_type = 'other');
 
 -- 3. GCash Accounts Table
 CREATE TABLE IF NOT EXISTS gcash_accounts (

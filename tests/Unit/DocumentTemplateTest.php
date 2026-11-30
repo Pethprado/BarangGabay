@@ -62,6 +62,7 @@ class DocumentTemplateTest extends TestCase
         $this->assertNotNull(DocumentTemplate::save('residency', 'T', '', ['Typo {{RESIDNT_NAME}}'], 0));
     }
 
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testEditedWordingIsUsedAndCanBeReset(): void
     {
         try {

@@ -20,6 +20,7 @@ require_once __DIR__ . '/../../config/database.php';
  * MoceanAPI against a mocked HTTP client: no real SMS, no credit spent.
  * sms_logs rows written by these tests are removed again.
  */
+#[\PHPUnit\Framework\Attributes\Group('database')]
 class MoceanSmsServiceTest extends TestCase
 {
     private const MSG = 'zz-mocean-unit-test';

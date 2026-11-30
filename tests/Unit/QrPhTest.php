@@ -49,6 +49,7 @@ class QrPhTest extends TestCase
         $this->assertNull(QrPh::withAmount('0002010102', 30));
     }
 
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testAnUnreadableUploadedQrTurnsTheFeeQrOff(): void
     {
         $previous = Setting::get('gcash_qr_payload', '');

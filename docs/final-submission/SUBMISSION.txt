@@ -1,0 +1,18 @@
+BARANGGABAY FINAL PROJECT
+
+PDF field:
+Attach BarangGabay_System_Screenshots.pdf (28 pages; below 7 MB).
+
+Google Drive field:
+Upload BarangGabay_Final_Project.zip to your Google Drive. Set Share > General access > Anyone with the link > Viewer. Copy that file's link into the form. A local filename is not a Drive link.
+
+GitHub repository field (required):
+https://github.com/Pethprado/BarangGabay
+
+Suggested answer/note:
+Good day. I am submitting BarangGabay, a web application for barangay announcements, events, ordinances, and resident services. The attached PDF contains screenshots of the system. The Google Drive attachment contains the source files, database setup, dependencies, and installation guide. The GitHub link provides the system repository. Please see the included verification record for the tested functions and remaining limitations.
+
+Final check:
+Open the Drive and GitHub links while signed out, attach the PDF, and click the school portal's submission button. These prepared files do not by themselves submit the assignment.
+
+The screenshot states a deadline of November 30, 2026 at 3:53 PM, Asia/Manila.

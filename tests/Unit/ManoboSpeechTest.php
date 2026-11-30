@@ -24,6 +24,7 @@ require_once __DIR__ . '/../bootstrap.php';
  * future change that silently made the losses worse should have to edit a test
  * that says so.
  */
+#[\PHPUnit\Framework\Attributes\Group('database')]
 final class ManoboSpeechTest extends TestCase
 {
     protected function setUp(): void

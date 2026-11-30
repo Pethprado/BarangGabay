@@ -14,6 +14,7 @@ require_once __DIR__ . '/../../config/database.php';
  * UploadStore is served from the database once its disk copy is gone, valid
  * IDs only to staff or their owner, and odd paths are never looked up.
  */
+#[\PHPUnit\Framework\Attributes\Group('database')]
 class UploadStoreTest extends TestCase
 {
     private const PUBLIC_FILE  = '/uploads/zz-test/0123456789abcdef.png';

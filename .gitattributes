@@ -1,0 +1,6 @@
+# Preserve document and archive bytes, including PDF cross-reference offsets.
+*.pdf binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.zip binary

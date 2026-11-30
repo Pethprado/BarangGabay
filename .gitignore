@@ -11,3 +11,8 @@ composer.phar
 
 # Local debugging scripts — they have held cookies and credentials. Never commit.
 scratch/
+
+# Rebuildable final-submission archives (source and PDF remain in docs/).
+artifacts/final-submission/
+__pycache__/
+*.py[cod]

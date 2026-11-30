@@ -13,6 +13,7 @@ require_once __DIR__ . '/../../config/database.php';
  * The go-live cleanup must catch demo accounts and never a real one — and a
  * preview must leave the database exactly as it was. Test rows are removed.
  */
+#[\PHPUnit\Framework\Attributes\Group('database')]
 class DemoCleanupTest extends TestCase
 {
     private const REAL = 'zz.cleanup.real@gmail.com';

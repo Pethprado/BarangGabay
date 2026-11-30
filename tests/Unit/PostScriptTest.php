@@ -49,6 +49,7 @@ final class PostScriptTest extends TestCase
 
     // ── Which text each language speaks ──────────────────────────────────────
 
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testEachLanguageSpeaksItsOwnText(): void
     {
         $row = $this->event();

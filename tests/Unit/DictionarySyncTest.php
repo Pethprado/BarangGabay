@@ -15,6 +15,7 @@ require_once __DIR__ . '/../../config/database.php';
  * and the posts that contain the word (whole word only, never a person's
  * Manobo) are the ones re-translated.
  */
+#[\PHPUnit\Framework\Attributes\Group('database')]
 class DictionarySyncTest extends TestCase
 {
     private const SLUG = 'zz-dictsync-test';

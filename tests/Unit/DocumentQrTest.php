@@ -46,8 +46,16 @@ class DocumentQrTest extends TestCase
         $this->assertStringContainsString('<svg', $svg);
     }
 
-    public function testBarangayPaymentQrIsAlwaysAvailable(): void
+    public function testPaymentQrMatchesTheBundledAssetWhenPresent(): void
     {
+        // The academic archive deliberately omits the personal payment asset.
+        // Without either an asset or database configuration, payment must stay
+        // unconfigured rather than substituting another recipient's QR.
+        if (!is_file(GcashQr::BUNDLED)) {
+            $this->assertNull(GcashQr::current());
+            $this->assertFalse(GcashQr::available());
+            return;
+        }
         $this->assertFileExists(GcashQr::BUNDLED, 'the Mary Jane P. QR ships with the app');
         $qr = GcashQr::current();
         $this->assertNotNull($qr);

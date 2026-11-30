@@ -14,6 +14,7 @@ require_once __DIR__ . '/../../config/database.php';
  * names and puroks, purok headings, duplicates kept out. Test residents
  * ("Zzimport …") are removed again.
  */
+#[\PHPUnit\Framework\Attributes\Group('database')]
 class ResidentImportTest extends TestCase
 {
     protected function tearDown(): void

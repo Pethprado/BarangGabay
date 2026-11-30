@@ -13,6 +13,7 @@ require_once __DIR__ . '/../../config/database.php';
  * Puroks page: counts per purok and for the barangay, adding residents to a
  * purok, and registering a resident in person. Test rows are removed again.
  */
+#[\PHPUnit\Framework\Attributes\Group('database')]
 class PurokTest extends TestCase
 {
     private const NAME = 'zz-purok-unit-test';
