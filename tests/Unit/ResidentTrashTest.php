@@ -15,6 +15,7 @@ require_once __DIR__ . '/../../config/database.php';
  * in), Restore brings back their previous status, the Trash groups by purok,
  * and Delete forever removes only accounts already in the Trash.
  */
+#[\PHPUnit\Framework\Attributes\Group('database')]
 class ResidentTrashTest extends TestCase
 {
     private const EMAIL = 'zz.residenttrash@test.local';

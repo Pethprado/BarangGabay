@@ -1176,6 +1176,8 @@ return [
         'ai_actual_suspended' => 'Suspended',
     ],
     'admin_manobo' => [
+        'words_label'       => 'words',
+        'total_label'       => 'Total:',
         'draft_btn'          => 'Draft from dictionary',
         'draft_hint'         => 'Fills the field below word-by-word from the barangay dictionary, so you correct a draft instead of typing from scratch. It is not a finished translation.',
         'draft_working'      => 'Building draft…',

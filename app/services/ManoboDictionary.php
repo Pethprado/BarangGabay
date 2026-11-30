@@ -689,6 +689,12 @@ final class ManoboDictionary
             }
         }
 
+        // find()/updateEntry() identify a live entry by its exact headword.
+        // A second live row with that key makes edits and deletion ambiguous.
+        if ($entry['manobo'] !== $ignoreHeadword && $this->find($entry['manobo']) !== null) {
+            throw new \InvalidArgumentException('An entry already exists for "' . $entry['manobo'] . '".');
+        }
+
         if ($entry['source'] === '') {
             $entry['source'] = 'LOCAL';
         }

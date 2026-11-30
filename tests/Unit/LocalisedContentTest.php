@@ -233,6 +233,7 @@ final class LocalisedContentTest extends TestCase
      * reading the dictionary, not words. Pasting "open (not closed)" into a
      * draft sentence produces nonsense, which is exactly what it did before.
      */
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testGlossStripsTheDictionarysParentheticalNotes(): void
     {
         $out = english_gloss_phrase('Bukas ang barangay hall.')['text'];
@@ -246,6 +247,7 @@ final class LocalisedContentTest extends TestCase
      * dictionary stores the bare root, so without stripping the linker these
      * very common words never matched at all.
      */
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testGlossHandlesTheTagalogLinker(): void
     {
         $plain  = english_gloss_phrase('libre')['text'];
@@ -256,12 +258,14 @@ final class LocalisedContentTest extends TestCase
     }
 
     /** Case is carried over from the source word, not from the dictionary. */
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testGlossKeepsTheSourceCase(): void
     {
         $this->assertSame('Free', english_gloss_phrase('Libreng')['text']);
     }
 
     /** Placeholders, numbers and acronyms pass through and are not counted. */
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testGlossLeavesPlaceholdersAndAcronymsAlone(): void
     {
         $result = english_gloss_phrase('SMS :name 2026');
@@ -273,6 +277,7 @@ final class LocalisedContentTest extends TestCase
     }
 
     /** An unknown word is left exactly as it was — nothing is invented. */
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testGlossLeavesUnknownWordsUntouchedAndReportsThem(): void
     {
         $result = english_gloss_phrase('Zzzqqx tubig');
@@ -284,12 +289,14 @@ final class LocalisedContentTest extends TestCase
     }
 
     /** "ng" is "of" and "sa" is "at" — they are different words. */
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testGlossDistinguishesNgFromSa(): void
     {
         $this->assertSame('of', strtolower(english_gloss_phrase('ng')['text']));
         $this->assertSame('at', strtolower(english_gloss_phrase('sa')['text']));
     }
 
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testGlossOnEmptyTextIsSafe(): void
     {
         $result = english_gloss_phrase('');

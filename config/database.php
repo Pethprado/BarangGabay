@@ -1128,6 +1128,9 @@ function runPendingMigrations(PDO $pdo, string $driver = 'mysql'): void
 
     foreach ($files as $file) {
         $sql = file_get_contents($file);
+        if (is_string($sql)) {
+            $sql = preg_replace('/^\xEF\xBB\xBF/', '', $sql);
+        }
         if ($sql === false || trim($sql) === '') {
             continue;
         }
@@ -1221,6 +1224,9 @@ function loadDatabaseSchema(PDO $pdo, string $driver = 'mysql'): void
     }
 
     $schema = file_get_contents($schemaFile);
+    if (is_string($schema)) {
+        $schema = preg_replace('/^\xEF\xBB\xBF/', '', $schema);
+    }
     if ($schema === false || trim($schema) === '') {
         return;
     }

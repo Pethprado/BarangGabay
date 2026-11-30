@@ -19,6 +19,7 @@ require_once __DIR__ . '/../../config/database.php';
  * and the full path from a detected typhoon to an urgent announcement,
  * resident notifications and the dashboard advisory (with mocked sources).
  */
+#[\PHPUnit\Framework\Attributes\Group('database')]
 class HazardMonitorTest extends TestCase
 {
     private const LAT = 9.27;

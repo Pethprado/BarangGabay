@@ -1150,6 +1150,8 @@ return [
         'ai_actual_suspended' => 'Na-suspend',
     ],
     'admin_manobo' => [
+        'words_label'       => 'mga salita',
+        'total_label'       => 'Kabuuan:',
         'draft_btn'          => 'Gumawa ng draft mula sa diksyunaryo',
         'draft_hint'         => 'Pupunan nito ang patlang sa ibaba nang salita-por-salita mula sa diksyunaryo ng barangay, para may itatama ka na lang sa halip na magsimula sa wala. Hindi ito tapos na salin.',
         'draft_working'      => 'Ginagawa ang draft…',

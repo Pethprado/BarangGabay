@@ -13,6 +13,7 @@ require_once __DIR__ . '/../../config/database.php';
  * The staff dashboard's Recent Tasks links open /admin/documents?search=<ref>.
  * The search used PostgreSQL-only ILIKE and crashed on MariaDB/MySQL (XAMPP).
  */
+#[\PHPUnit\Framework\Attributes\Group('database')]
 class DocumentSearchTest extends TestCase
 {
     public function testSearchRunsOnThisDatabaseAndIgnoresCase(): void

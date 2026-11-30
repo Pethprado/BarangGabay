@@ -1,0 +1,46 @@
+{
+  "checked_at": "2026-11-30T08:27:22.208571+08:00",
+  "environment": "Isolated local demo at http://127.0.0.1:8089; synthetic example.invalid accounts only",
+  "method": "Actual HTTP requests with session cookies and application-issued CSRF tokens",
+  "checks": [
+    {
+      "check": "Resident and administrator sign-in",
+      "status": "passed",
+      "details": "Both synthetic accounts signed in through their actual role-specific entry forms."
+    },
+    {
+      "check": "Resident role restriction",
+      "status": "passed",
+      "details": "A resident received HTTP 403 for the administrative dashboard."
+    },
+    {
+      "check": "CSRF rejection",
+      "status": "passed",
+      "details": "Invalid CSRF token was rejected with HTTP 403."
+    },
+    {
+      "check": "Bookmark persistence and reversal",
+      "status": "passed",
+      "details": "Bookmark toggled successfully twice, restoring its original saved state."
+    },
+    {
+      "check": "Resident-to-staff feedback conversation",
+      "status": "passed",
+      "details": "Resident created a thread; administrator read it and replied; resident saw the reply."
+    },
+    {
+      "check": "Free document request and duplicate protection",
+      "status": "passed",
+      "details": "A free indigency request appeared in resident history and the admin queue; a duplicate open request was rejected. No payment was made."
+    },
+    {
+      "check": "Logout and protected-route redirect",
+      "status": "passed",
+      "details": "Logout ended the resident session; the protected profile redirected to sign-in."
+    }
+  ],
+  "limits": [
+    "No external AI, mail, SMS, payment, or production service was tested.",
+    "The script creates synthetic feedback and one free pending document request; run it on a freshly seeded demo."
+  ]
+}

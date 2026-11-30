@@ -9,9 +9,9 @@ final class MiddlewareBehaviorTest extends TestCase
 {
     private function runRunner(string $mode): array
     {
-        $php = 'C:\\xampp\\php\\php.exe';
-        $script = __DIR__ . '/middleware_runner.php';
-        $output = shell_exec("\"$php\" \"$script\" $mode 2>&1");
+        $php = escapeshellarg(PHP_BINARY);
+        $script = escapeshellarg(__DIR__ . '/middleware_runner.php');
+        $output = shell_exec("$php $script " . escapeshellarg($mode) . ' 2>&1');
         $json = trim(substr($output, strrpos($output, '{')));
         $data = json_decode($json, true);
         if (!is_array($data)) {

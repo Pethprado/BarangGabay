@@ -13,6 +13,7 @@ require_once __DIR__ . '/../../config/database.php';
  * Trash round trip on the real database, with a throwaway announcement that is
  * always removed again (these tests share the database with the running app).
  */
+#[\PHPUnit\Framework\Attributes\Group('database')]
 class PostTrashTest extends TestCase
 {
     private ?int $postId = null;

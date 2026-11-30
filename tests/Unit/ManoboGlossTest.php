@@ -17,6 +17,7 @@ require_once __DIR__ . '/../bootstrap.php';
  * point is that the shipped word list behaves, and a test double would not
  * catch a bad row being added to the CSV.
  */
+#[\PHPUnit\Framework\Attributes\Group('database')]
 final class ManoboGlossTest extends TestCase
 {
     /** A term known to be in the bundled dataset, or null if it is unavailable. */

@@ -1,0 +1,196 @@
+{
+  "groups": [
+    {
+      "role": "public",
+      "pages": [
+        {
+          "id": "login",
+          "title": "Resident sign-in",
+          "route": "/login",
+          "description": "Residents sign in through the designated entry. The form includes password recovery and a registration link."
+        },
+        {
+          "id": "registration",
+          "title": "Resident registration",
+          "route": "/register",
+          "description": "The registration form collects account and residency details for the account-verification workflow."
+        }
+      ]
+    },
+    {
+      "role": "resident",
+      "account": {
+        "email": "resident@example.invalid",
+        "password": "DemoOnly@2026",
+        "entry": "resident"
+      },
+      "pages": [
+        {
+          "id": "resident-home",
+          "title": "Resident dashboard",
+          "route": "/",
+          "description": "The signed-in resident dashboard brings community information and service shortcuts together."
+        },
+        {
+          "id": "announcements",
+          "title": "Community announcements",
+          "route": "/announcements",
+          "description": "Published sample announcements appear in the resident announcement list."
+        },
+        {
+          "id": "announcement-detail",
+          "title": "Announcement details",
+          "route": "/announcements/demo-health-checkup",
+          "description": "A demonstration notice shows the full announcement and available reading tools. The sample event is not an official notice."
+        },
+        {
+          "id": "events",
+          "title": "Community events",
+          "route": "/events",
+          "description": "Residents can browse the demonstration community events and view their schedules."
+        },
+        {
+          "id": "ordinances",
+          "title": "Ordinance repository",
+          "route": "/ordinances",
+          "description": "The ordinance list provides access to published policy documents."
+        },
+        {
+          "id": "ordinance-detail",
+          "title": "Ordinance details",
+          "route": "/ordinances/1",
+          "description": "A clearly marked synthetic ordinance demonstrates policy details and document access; no legal validity is implied."
+        },
+        {
+          "id": "documents",
+          "title": "Document services",
+          "route": "/documents",
+          "description": "Verified residents can select barangay document services and start a request."
+        },
+        {
+          "id": "document-history",
+          "title": "Document request tracking",
+          "route": "/documents/history",
+          "description": "The history page provides the resident's request status and document actions."
+        },
+        {
+          "id": "dictionary",
+          "title": "Community dictionary",
+          "route": "/dictionary",
+          "description": "The dictionary interface offers word lookup. Entries and translations require the appropriate local language review."
+        },
+        {
+          "id": "feedback",
+          "title": "Resident feedback",
+          "route": "/feedback",
+          "description": "Residents can send and track feedback through the service interface."
+        },
+        {
+          "id": "profile",
+          "title": "Resident profile",
+          "route": "/profile",
+          "description": "The fictional resident profile shows the account information and available update controls."
+        },
+        {
+          "id": "assistant",
+          "title": "Resident assistance chat",
+          "route": "/",
+          "description": "The resident assistant opens alongside the dashboard. This demonstration uses the built-in guide with external AI provider credentials disabled.",
+          "interaction": "document.querySelector('.aic-fab').click(); await new Promise(r=>setTimeout(r,350)); const field=document.querySelector('.aic-textarea'); field.value='Paano mag-request ng barangay clearance?'; field.dispatchEvent(new Event('input',{bubbles:true})); await new Promise(r=>setTimeout(r,100)); document.querySelector('.aic-send-btn').click(); await new Promise(r=>setTimeout(r,2500)); true"
+        }
+      ]
+    },
+    {
+      "role": "admin",
+      "account": {
+        "email": "admin@example.invalid",
+        "password": "DemoOnly@2026",
+        "entry": "staff"
+      },
+      "pages": [
+        {
+          "id": "admin-dashboard",
+          "title": "Administration dashboard",
+          "route": "/admin",
+          "description": "The barangay administrator sees activity summaries and shortcuts for the demonstration database."
+        },
+        {
+          "id": "manage-announcements",
+          "title": "Manage announcements",
+          "route": "/admin/announcements",
+          "description": "Authorized staff can review and manage announcement records."
+        },
+        {
+          "id": "create-announcement",
+          "title": "Compose an announcement",
+          "route": "/admin/announcements/create",
+          "description": "The editor includes the publishing and content controls used to create a community announcement."
+        },
+        {
+          "id": "manage-events",
+          "title": "Manage events",
+          "route": "/admin/events",
+          "description": "Administrators manage schedules and community event records."
+        },
+        {
+          "id": "manage-ordinances",
+          "title": "Manage ordinances",
+          "route": "/admin/ordinances",
+          "description": "The ordinance management page lists the synthetic policy document and its administrative actions."
+        },
+        {
+          "id": "manage-residents",
+          "title": "Resident verification",
+          "route": "/admin/residents",
+          "description": "The resident list includes fictional verified and pending accounts for review."
+        },
+        {
+          "id": "manage-documents",
+          "title": "Process document requests",
+          "route": "/admin/documents",
+          "description": "Staff use the document workspace to review and process resident requests."
+        },
+        {
+          "id": "reports",
+          "title": "Administrative reports",
+          "route": "/admin/reports",
+          "description": "Reports summarize the records in the isolated demonstration database."
+        },
+        {
+          "id": "staff",
+          "title": "Staff account management",
+          "route": "/admin/staff",
+          "description": "The staff list demonstrates administrative access to personnel accounts."
+        },
+        {
+          "id": "safety",
+          "title": "Community safety monitoring",
+          "route": "/admin/safety",
+          "description": "The safety workspace supports reviewing resident safety information; no real emergency report is shown."
+        }
+      ]
+    },
+    {
+      "role": "superadmin",
+      "account": {
+        "email": "system@example.invalid",
+        "password": "DemoOnly@2026",
+        "entry": "system"
+      },
+      "pages": [
+        {
+          "id": "system-settings",
+          "title": "System settings",
+          "route": "/superadmin/settings",
+          "description": "The system administrator can review application configuration. External services are disabled in this demonstration."
+        },
+        {
+          "id": "sessions",
+          "title": "Session monitoring",
+          "route": "/superadmin/sessions",
+          "description": "The session monitor shows active demonstration sessions and management controls."
+        }
+      ]
+    }
+  ]
+}

@@ -159,11 +159,13 @@ final class ManoboPromptTest extends TestCase
 
     // ── Community vocabulary injection ───────────────────────────────────
 
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testTextWithNoDictionaryWordsAddsNoHint(): void
     {
         $this->assertSame('', $this->call('communityVocabHint', ['zzqq wwvv xxyy']));
     }
 
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testADictionaryWordInTheTextBecomesPromptContext(): void
     {
         // "shoulder" is in the bundled dataset as a'baga / balikat.
@@ -177,6 +179,7 @@ final class ManoboPromptTest extends TestCase
         $this->assertStringContainsString('baga', $hint, 'the Manobo headword reaches the prompt');
     }
 
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testTheHintIsActuallyAppendedToTheSystemPrompt(): void
     {
         $hint = $this->call('communityVocabHint', ['My shoulder hurts today']);
@@ -193,6 +196,7 @@ final class ManoboPromptTest extends TestCase
         $this->assertGreaterThan(mb_strlen($plain), mb_strlen($withHint));
     }
 
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testBisayaFallsBackIntoTheHintWhenManoboHasNoEntry(): void
     {
         // ADDED: "ordinansa" is a Bisaya-dictionary word (migration 030) with
@@ -208,6 +212,7 @@ final class ManoboPromptTest extends TestCase
         $this->assertStringContainsString('ordinansa', $hint);
     }
 
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testBisayaHintExcludesWordsManoboAlreadyAnswered(): void
     {
         // A word Manobo already covers should not ALSO get a Bisaya
@@ -229,6 +234,7 @@ final class ManoboPromptTest extends TestCase
         }
     }
 
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testAPluralInTheTextStillFindsTheSingularEntry(): void
     {
         // Real sentences carry plurals while the dictionary stores singulars.
@@ -244,6 +250,7 @@ final class ManoboPromptTest extends TestCase
         $this->assertStringContainsString('mata', $hint);
     }
 
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testACitationFormEntryReachesThePromptFromAPlainWord(): void
     {
         // The dataset records "mother!" as a term of address; a sentence says
@@ -263,6 +270,7 @@ final class ManoboPromptTest extends TestCase
         $this->assertSame('', $this->call('communityVocabHint', ['a an is of to']));
     }
 
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testTheHintIsBoundedSoThePromptCannotRunAway(): void
     {
         // Feed the whole dictionary back in; the hint must still be capped.
@@ -293,6 +301,7 @@ final class ManoboPromptTest extends TestCase
         return $method->invoke($controller, $text);
     }
 
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testOfflineGlossProducesManoboForASentenceItPartlyKnows(): void
     {
         $gloss = $this->gloss('May tubig at gamot para sa ubo. Dalhin ang bata sa Barangay Hall.');
@@ -307,6 +316,7 @@ final class ManoboPromptTest extends TestCase
         $this->assertGreaterThan($gloss['matched'], $gloss['total']);
     }
 
+    #[\PHPUnit\Framework\Attributes\Group('database')]
     public function testOfflineGlossReportsWhatItCouldNotTranslate(): void
     {
         // CHANGED: this sentence used to leave a word or two uncovered, but
